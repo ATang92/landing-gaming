@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>親子溝通小工具：如何和孩子談螢幕時間 | 心理生活學院</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #111111;
+    --warm-white: #FAFAF8;
+    --sage-deep: #4E6353;
+    --sage-mid: #7A8C7E;
+    --sage-light: #B5C4B7;
+    --warm-gold: #C4A882;
+    --charcoal: #2D2D2D;
+    --warm-gray: #C8C0B4;
+    --coral: #E8725D;
+    --yellow: #F2B84B;
+    --sky: #7BB3D4;
+    --green: #6B9E7A;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--charcoal);
+    line-height: 1.7;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(250,250,248,0.88);
+    backdrop-filter: blur(12px);
+    padding: 14px 48px;
+    display: flex; align-items: center;
+    border-bottom: 1px solid rgba(200,192,180,0.3);
+  }
+  nav img { height: 52px; }
+
+  /* ── REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ══════════════════════════════════════
+     SECTION 1 — REGISTRATION
+  ══════════════════════════════════════ */
+  #register {
+    min-height: 100vh;
+    padding: 120px 48px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .reg-left {}
+  .reg-eyebrow {
+    display: inline-block;
+    background: var(--sage-light);
+    color: var(--sage-deep);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .reg-left h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.25;
+    margin-bottom: 20px;
+  }
+  .reg-left h1 em {
+    font-style: italic;
+    color: var(--warm-gold);
+  }
+  .reg-left p {
+    font-size: 17px;
+    color: var(--sage-mid);
+    margin-bottom: 32px;
+    line-height: 1.8;
+  }
+  .book-visual {
+    background: #F0EBE3;
+    border-radius: 16px;
+    padding: 32px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .book-visual img {
+    width: 180px;
+    border-radius: 8px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.18);
+  }
+  .book-desc h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+  .book-desc ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .book-desc ul li {
+    font-size: 14px;
+    color: var(--charcoal);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .book-desc ul li::before {
+    content: '✓';
+    color: var(--green);
+    font-weight: 700;
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+
+  /* Sign-up box */
+  .signup-box {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 8px 48px rgba(0,0,0,0.10);
+    overflow: hidden;
+  }
+  .signup-box-top {
+    height: 5px;
+    background: linear-gradient(90deg, var(--coral), var(--yellow), var(--sky), var(--green));
+  }
+  .signup-box-inner { padding: 40px 36px 36px; }
+  .signup-box h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .signup-box .sub {
+    font-size: 14px;
+    color: var(--sage-mid);
+    margin-bottom: 28px;
+  }
+  .form-group { margin-bottom: 16px; }
+  .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--charcoal);
+    margin-bottom: 6px;
+  }
+  .form-group input {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1.5px solid var(--warm-gray);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--ink);
+    background: var(--warm-white);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-group input:focus { border-color: var(--sage-deep); }
+  .cta-btn {
+    width: 100%;
+    padding: 15px;
+    background: var(--sage-deep);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    margin-top: 8px;
+  }
+  .cta-btn:hover { background: #3a4d3f; transform: translateY(-1px); }
+  .privacy-note {
+    font-size: 12px;
+    color: var(--sage-mid);
+    text-align: center;
+    margin-top: 14px;
+    line-height: 1.6;
+  }
+  .free-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #FFF3E0;
+    color: #B8690A;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+  }
+
+  /* ══════════════════════════════════════
+     SECTION 2 — HERO
+  ══════════════════════════════════════ */
+  #hero {
+    background: var(--ink);
+    background-image: radial-gradient(ellipse at 60% 40%, #2a3d2e 0%, var(--ink) 70%);
+    padding: 100px 48px;
+    text-align: center;
+  }
+  #hero .eyebrow {
+    display: inline-block;
+    border: 1px solid var(--warm-gold);
+    color: var(--warm-gold);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+  }
+  #hero h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 5vw, 64px);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+    max-width: 800px;
+    margin: 0 auto 20px;
+  }
+  #hero h2 em { font-style: italic; color: var(--warm-gold); }
+  #hero p {
+    font-size: 18px;
+    color: rgba(255,255,255,0.65);
+    max-width: 600px;
+    margin: 0 auto 40px;
+    line-height: 1.8;
+  }
+  .hero-cta {
+    display: inline-block;
+    background: var(--warm-gold);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 16px;
+    padding: 15px 40px;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .hero-cta:hover { opacity: 0.85; }
+  .stats-strip {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    margin-top: 64px;
+    padding-top: 48px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    flex-wrap: wrap;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--warm-gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 6px;
+  }
+
+  /* ══════════════════════════════════════
+     SECTION 3 — MARQUEE
+  ══════════════════════════════════════ */
+  #partners {
+    background: #F2EDE6;
+    padding: 36px 0;
+    overflow: hidden;
+  }
+  .marquee-label {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sage-mid);
+    margin-bottom: 18px;
+  }
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    animation: marquee 28s linear infinite;
+    width: max-content;
+  }
+  .marquee-inner {
+    overflow: hidden;
+    position: relative;
+  }
+  .marquee-inner::before,
+  .marquee-inner::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 80px;
+    z-index: 2;
+  }
+  .marquee-inner::before { left: 0; background: linear-gradient(90deg, #F2EDE6, transparent); }
+  .marquee-inner::after { right: 0; background: linear-gradient(270deg, #F2EDE6, transparent); }
+  .marquee-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 22px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--charcoal);
+    white-space: nowrap;
+  }
+  .marquee-chip::before { content: '·'; color: var(--warm-gold); font-size: 18px; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ══════════════════════════════════════
+     SECTION 4 — PAIN POINTS
+  ══════════════════════════════════════ */
+  #problems {
+    padding: 100px 48px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .section-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sage-mid);
+    margin-bottom: 12px;
+  }
+  #problems h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 3.5vw, 48px);
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 48px;
+    line-height: 1.25;
+  }
+  .pain-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .pain-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 28px 28px 28px 32px;
+    border-left: 4px solid transparent;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+  }
+  .pain-card:nth-child(1) { border-color: var(--coral); }
+  .pain-card:nth-child(2) { border-color: var(--yellow); }
+  .pain-card:nth-child(3) { border-color: var(--sky); }
+  .pain-card:nth-child(4) { border-color: var(--green); }
+  .pain-card .icon { font-size: 28px; margin-bottom: 12px; }
+  .pain-card h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .pain-card p { font-size: 14px; color: var(--sage-mid); line-height: 1.7; }
+
+  /* ══════════════════════════════════════
+     SECTION 5 — SOLUTION
+  ══════════════════════════════════════ */
+  #solution {
+    background: #F6F1EB;
+    padding: 100px 48px;
+  }
+  .solution-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .solution-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 36px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+  }
+  .solution-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .pillar-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--charcoal);
+  }
+  .pillar-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .mini-signup { margin-top: 20px; }
+  .mini-signup input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--warm-gray);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    margin-bottom: 10px;
+    background: var(--warm-white);
+    color: var(--ink);
+  }
+  .mini-signup input:focus { border-color: var(--sage-deep); }
+  .mini-signup button {
+    width: 100%;
+    padding: 12px;
+    background: var(--sage-deep);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .mini-signup button:hover { background: #3a4d3f; }
+  .solution-right h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 28px;
+    line-height: 1.3;
+  }
+  .solution-bullets {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .sol-bullet {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .sol-bullet .check {
+    width: 24px; height: 24px;
+    background: var(--green);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  .sol-bullet p { font-size: 15px; color: var(--charcoal); line-height: 1.7; }
+
+  /* ══════════════════════════════════════
+     SECTION 6 — TESTIMONIALS
+  ══════════════════════════════════════ */
+  #testimonials {
+    padding: 100px 48px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  #testimonials h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(30px, 3.5vw, 44px);
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 48px;
+    text-align: center;
+  }
+  .testi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+  }
+  .testi-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+  }
+  .testi-quote {
+    font-size: 52px;
+    line-height: 0.8;
+    color: var(--warm-gold);
+    font-family: 'Cormorant Garamond', serif;
+    margin-bottom: 12px;
+  }
+  .testi-text {
+    font-style: italic;
+    font-size: 15px;
+    color: var(--charcoal);
+    line-height: 1.8;
+    margin-bottom: 24px;
+  }
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .testi-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .testi-name { font-size: 14px; font-weight: 600; color: var(--ink); }
+  .testi-role { font-size: 12px; color: var(--sage-mid); }
+  .testi-takeaway {
+    background: var(--warm-white);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--sage-mid);
+    border-left: 3px solid var(--sage-light);
+  }
+
+  /* ══════════════════════════════════════
+     SECTION 7 — FEATURES
+  ══════════════════════════════════════ */
+  #features {
+    background: var(--ink);
+    padding: 100px 48px;
+  }
+  #features h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(30px, 3.5vw, 44px);
+    font-weight: 700;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 56px;
+  }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .feature-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 32px 28px;
+    transition: background 0.2s;
+  }
+  .feature-card:hover { background: rgba(255,255,255,0.08); }
+  .feature-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--warm-gold);
+    opacity: 0.5;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .feature-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .feature-card p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.75;
+    margin-bottom: 16px;
+  }
+  .feature-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.1);
+    color: var(--sage-light);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    padding: 5px 12px;
+    border-radius: 20px;
+  }
+
+  /* ══════════════════════════════════════
+     SECTION 8 — FINAL CTA
+  ══════════════════════════════════════ */
+  #final-cta {
+    background: var(--sage-deep);
+    padding: 100px 48px;
+    text-align: center;
+  }
+  .urgency-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+  }
+  .pulse-dot {
+    width: 8px; height: 8px;
+    background: var(--yellow);
+    border-radius: 50%;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.6; }
+  }
+  #final-cta h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.25;
+    max-width: 700px;
+    margin: 0 auto 32px;
+  }
+  .value-pills {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+  .value-pill {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 18px;
+    border-radius: 20px;
+  }
+  .cta-form {
+    display: flex;
+    gap: 12px;
+    max-width: 480px;
+    margin: 0 auto 14px;
+  }
+  .cta-form input {
+    flex: 1;
+    padding: 14px 18px;
+    border: none;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--ink);
+    outline: none;
+  }
+  .cta-form button {
+    padding: 14px 24px;
+    background: var(--yellow);
+    color: var(--ink);
+    border: none;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity 0.2s;
+  }
+  .cta-form button:hover { opacity: 0.85; }
+  .cta-privacy { font-size: 12px; color: rgba(255,255,255,0.55); }
+
+  /* ══════════════════════════════════════
+     SECTION 9 — ABOUT
+  ══════════════════════════════════════ */
+  #about {
+    padding: 100px 48px;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .about-logo-wrap {
+    position: sticky;
+    top: 100px;
+    text-align: center;
+  }
+  .about-logo-wrap img {
+    width: 100%;
+    max-width: 240px;
+  }
+  .about-right h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 3vw, 38px);
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 24px;
+    line-height: 1.3;
+  }
+  .about-right p {
+    font-size: 15px;
+    color: var(--charcoal);
+    line-height: 1.9;
+    margin-bottom: 20px;
+  }
+  .about-pillars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 28px;
+  }
+  .about-pillar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--charcoal);
+  }
+  .about-pillar .dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.45);
+    text-align: center;
+    padding: 36px 48px;
+    font-size: 12px;
+    line-height: 1.9;
+  }
+  footer a { color: rgba(255,255,255,0.5); text-decoration: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 14px 24px; }
+    #register { grid-template-columns: 1fr; padding: 100px 24px 60px; gap: 40px; }
+    .pain-grid { grid-template-columns: 1fr; }
+    .solution-inner { grid-template-columns: 1fr; gap: 40px; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: 1fr 1fr; }
+    #about { grid-template-columns: 1fr; gap: 40px; }
+    .about-logo-wrap { position: static; }
+    .about-pillars { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    #hero, #problems, #solution, #testimonials, #features, #final-cta, #about { padding: 72px 20px; }
+    .features-grid { grid-template-columns: 1fr; }
+    .cta-form { flex-direction: column; }
+    .stats-strip { gap: 32px; }
+    .book-visual { flex-direction: column; }
+    .book-visual img { width: 140px; }
+    .signup-box-inner { padding: 28px 22px; }
+    .value-pills { gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <img src="PAL_Banner_with_sign.png" alt="心理生活學院 Psychology & Life Academy">
+</nav>
+
+<!-- ══ SECTION 1: REGISTRATION ══ -->
+<section id="register">
+  <div class="reg-left reveal">
+    <span class="reg-eyebrow">免費電子書</span>
+    <h1>親子溝通小工具：<br><em>如何和孩子談</em><br>螢幕時間</h1>
+    <p>不用爭吵、不用沒收手機。<br>學習一套有效溝通框架，讓孩子心悅誠服地管理自己的螢幕時間。</p>
+    <div class="book-visual">
+      <img src="IMG_0352.PNG" alt="親子溝通小工具：如何和孩子談螢幕時間" onerror="this.style.display='none'">
+      <div class="book-desc">
+        <h3>這本免費小工具書包含：</h3>
+        <ul>
+          <li>實用對話腳本，開口即用</li>
+          <li>了解孩子螢幕需求背後的心理</li>
+          <li>設立界限而不破壞親子關係</li>
+          <li>適合不同年齡孩子的溝通策略</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="signup-box reveal reveal-delay-2">
+    <div class="signup-box-top"></div>
+    <div class="signup-box-inner">
+      <div class="free-badge">🎁 完全免費 · 即時下載</div>
+      <h2>立即領取你的免費電子書</h2>
+      <p class="sub">輸入你的姓名和電郵，即時獲得 PDF，馬上開始改善親子溝通。</p>
+      <div class="form-group">
+        <label for="name">你的名字</label>
+        <input type="text" id="name" placeholder="例如：陳太">
+      </div>
+      <div class="form-group">
+        <label for="email">電郵地址</label>
+        <input type="email" id="email" placeholder="example@email.com">
+      </div>
+      <button class="cta-btn" onclick="handleSignup()">免費下載電子書 →</button>
+      <p class="privacy-note">🔒 我們尊重你的私隱。絕不會發送垃圾郵件，可隨時取消訂閱。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 2: HERO ══ -->
+<section id="hero">
+  <div class="reveal">
+    <span class="eyebrow">以心理學為基礎的親子溝通</span>
+    <h2>螢幕時間不必成為<br><em>家庭戰場</em></h2>
+    <p>超過 90% 的香港父母表示與孩子爭吵最多的話題是螢幕時間。<br>問題不在於孩子，而在於我們還沒找到對的溝通方式。</p>
+    <a href="#register" class="hero-cta">立即免費領取小工具書</a>
+  </div>
+  <div class="stats-strip reveal reveal-delay-2">
+    <div class="stat-item">
+      <div class="stat-num">10,000+</div>
+      <div class="stat-label">Instagram 粉絲</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">20+</div>
+      <div class="stat-label">合作機構</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">4</div>
+      <div class="stat-label">核心心理學範疇</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">實用可落地</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 3: PARTNERS ══ -->
+<section id="partners">
+  <div class="marquee-label">曾合作或服務機構</div>
+  <div class="marquee-inner">
+    <div class="marquee-track" id="marquee">
+      <span class="marquee-chip">香港教育局</span>
+      <span class="marquee-chip">香港大學</span>
+      <span class="marquee-chip">香港救世軍</span>
+      <span class="marquee-chip">家福會</span>
+      <span class="marquee-chip">循道衛理中心</span>
+      <span class="marquee-chip">地區康健站</span>
+      <span class="marquee-chip">香港雅虎</span>
+      <span class="marquee-chip">國泰</span>
+      <span class="marquee-chip">香港國際社會服務社</span>
+      <span class="marquee-chip">香港中文大學</span>
+      <span class="marquee-chip">生命熱線</span>
+      <span class="marquee-chip">循道衞理觀塘社會服務處</span>
+      <span class="marquee-chip">香港教育局</span>
+      <span class="marquee-chip">香港大學</span>
+      <span class="marquee-chip">香港救世軍</span>
+      <span class="marquee-chip">家福會</span>
+      <span class="marquee-chip">循道衛理中心</span>
+      <span class="marquee-chip">地區康健站</span>
+      <span class="marquee-chip">香港雅虎</span>
+      <span class="marquee-chip">國泰</span>
+      <span class="marquee-chip">香港國際社會服務社</span>
+      <span class="marquee-chip">香港中文大學</span>
+      <span class="marquee-chip">生命熱線</span>
+      <span class="marquee-chip">循道衞理觀塘社會服務處</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 4: PAIN POINTS ══ -->
+<section id="problems">
+  <span class="section-tag reveal">你可能也遇過這些情況</span>
+  <h2 class="reveal reveal-delay-1">你有沒有這樣的感覺？</h2>
+  <div class="pain-grid">
+    <div class="pain-card reveal">
+      <div class="icon">😤</div>
+      <h3>每天為螢幕時間爭吵</h3>
+      <p>「放下手機！」「再五分鐘！」這對話每天上演，親子關係愈來愈緊張，你也感到精疲力竭。</p>
+    </div>
+    <div class="pain-card reveal reveal-delay-1">
+      <div class="icon">😰</div>
+      <h3>不知道該定多少限制</h3>
+      <p>沒收手機怕太嚴，完全不管又擔心成癮。到底幾多螢幕時間才算合理？你心裡其實沒有把握。</p>
+    </div>
+    <div class="pain-card reveal reveal-delay-2">
+      <div class="icon">💔</div>
+      <h3>孩子覺得你不理解他</h3>
+      <p>每次談螢幕時間都變成衝突，孩子覺得你只懂禁止，不懂他的世界，親子距離愈來愈遠。</p>
+    </div>
+    <div class="pain-card reveal reveal-delay-3">
+      <div class="icon">🤯</div>
+      <h3>網上方法試過但沒用</h3>
+      <p>試過計時器、獎罰制度，甚至沒收設備……但效果只維持幾天。你知道根本問題還沒解決。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 5: SOLUTION ══ -->
+<section id="solution">
+  <div class="solution-inner">
+    <div class="solution-card reveal">
+      <span class="reg-eyebrow" style="display:inline-block;background:var(--sage-light);color:var(--sage-deep);font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:6px 14px;border-radius:20px;margin-bottom:18px;">免費電子書</span>
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:var(--ink);line-height:1.3;margin-bottom:10px;">親子溝通小工具：<br>如何和孩子談螢幕時間</h3>
+      <p style="font-size:14px;color:var(--sage-mid);line-height:1.8;margin-bottom:20px;">不用爭吵、不用沒收手機。<br>學習一套有效溝通框架，讓孩子心悅誠服地管理自己的螢幕時間。</p>
+      <img src="IMG_0352.PNG" alt="親子溝通小工具書封面" style="width:100%;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,0.12);margin-bottom:20px;" onerror="this.style.display='none'">
+      <div class="mini-signup">
+        <input type="email" placeholder="輸入電郵免費下載">
+        <button onclick="handleSignup()">立即獲取 PDF →</button>
+      </div>
+    </div>
+    <div class="solution-right reveal reveal-delay-2">
+      <span class="section-tag">解決方案</span>
+      <h2>不是管制，<br>而是建立共識</h2>
+      <div class="solution-bullets">
+        <div class="sol-bullet">
+          <span class="check">✓</span>
+          <p><strong>了解孩子需求</strong> — 了解孩子使用螢幕背後的情感需求，從根源解決問題而非只壓制行為。</p>
+        </div>
+        <div class="sol-bullet">
+          <span class="check">✓</span>
+          <p><strong>開啟有效對話</strong> — 學習具體對話腳本，讓你知道如何開口，如何回應孩子的抗拒。</p>
+        </div>
+        <div class="sol-bullet">
+          <span class="check">✓</span>
+          <p><strong>共同制訂規則</strong> — 引導孩子參與訂立螢幕時間規則，他們更願意自律遵守。</p>
+        </div>
+        <div class="sol-bullet">
+          <span class="check">✓</span>
+          <p><strong>處理情緒爆發</strong> — 當孩子不滿或崩潰時，用心理學技巧有效安撫，保持親子關係。</p>
+        </div>
+        <div class="sol-bullet">
+          <span class="check">✓</span>
+          <p><strong>長遠建立自律</strong> — 培養孩子對螢幕使用的自我意識，為長遠自我管理打好基礎。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 6: TESTIMONIALS ══ -->
+<section id="testimonials">
+  <h2 class="reveal">家長們的真實反饋</h2>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">試了很多方法都沒用，看了這本小書之後才明白原來要先理解孩子為什麼那麼喜歡玩手機，而不是直接去禁止。現在和兒子的關係好多了。</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:var(--coral)">陳</div>
+        <div>
+          <div class="testi-name">陳太太</div>
+          <div class="testi-role">9歲男孩媽媽</div>
+        </div>
+      </div>
+      <div class="testi-takeaway">💡 最大收穫：學會先聆聽，再協商</div>
+    </div>
+    <div class="testi-card reveal reveal-delay-1">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">以前每晚都因為手機吵架，現在我用書中的對話框架和女兒溝通，她竟然主動提出自己的螢幕時間計劃，我真的很驚喜！</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:var(--yellow)">李</div>
+        <div>
+          <div class="testi-name">李先生</div>
+          <div class="testi-role">12歲女孩爸爸</div>
+        </div>
+      </div>
+      <div class="testi-takeaway">💡 最大收穫：讓孩子自訂規則，事半功倍</div>
+    </div>
+    <div class="testi-card reveal reveal-delay-2">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">這不只是螢幕時間的工具書，更是一本教你如何和孩子溝通的指南。淺白易讀，每個建議都很實際，看完即可用。強烈推薦！</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:var(--sky)">張</div>
+        <div>
+          <div class="testi-name">張太太</div>
+          <div class="testi-role">兩孩媽媽，7歲 & 10歲</div>
+        </div>
+      </div>
+      <div class="testi-takeaway">💡 最大收穫：即學即用，實際可行</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 7: FEATURES ══ -->
+<section id="features">
+  <h2 class="reveal">這本免費小工具書能為你帶來什麼</h2>
+  <div class="features-grid">
+    <div class="feature-card reveal">
+      <div class="feature-num">01</div>
+      <h3>即開即用的對話腳本</h3>
+      <p>不需要想該說什麼，直接使用書中的對話範例，今晚就能與孩子進行不一樣的對話。</p>
+      <span class="feature-tag">實用腳本</span>
+    </div>
+    <div class="feature-card reveal reveal-delay-1">
+      <div class="feature-num">02</div>
+      <h3>讀懂孩子的螢幕需求</h3>
+      <p>每個孩子使用螢幕背後都有原因——社交、逃避、無聊。當你明白需求，解決才真的有效。</p>
+      <span class="feature-tag">心理洞察</span>
+    </div>
+    <div class="feature-card reveal reveal-delay-2">
+      <div class="feature-num">03</div>
+      <h3>減少每日爭吵，恢復平靜</h3>
+      <p>把晚飯後的衝突時間，變成親子連結的機會。適當的溝通方式能大幅降低日常摩擦。</p>
+      <span class="feature-tag">關係修復</span>
+    </div>
+    <div class="feature-card reveal reveal-delay-1">
+      <div class="feature-num">04</div>
+      <h3>適合不同年齡的策略</h3>
+      <p>小學生和青少年需要不同的溝通方式。書中針對不同發展階段提供相應建議。</p>
+      <span class="feature-tag">年齡指引</span>
+    </div>
+    <div class="feature-card reveal reveal-delay-2">
+      <div class="feature-num">05</div>
+      <h3>建立長遠自律，不靠管控</h3>
+      <p>目標不是父母永遠在旁監督，而是培養孩子自我管理的能力，這才是真正的成功。</p>
+      <span class="feature-tag">自律培養</span>
+    </div>
+    <div class="feature-card reveal reveal-delay-3">
+      <div class="feature-num">06</div>
+      <h3>以實證心理學為基礎</h3>
+      <p>所有建議均基於依附理論、自我決定理論等心理學研究，不是坊間流傳的育兒偏方。</p>
+      <span class="feature-tag">實證基礎</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 8: FINAL CTA ══ -->
+<section id="final-cta">
+  <div class="urgency-badge reveal"><span class="pulse-dot"></span>完全免費 · 即時下載</div>
+  <h2 class="reveal reveal-delay-1">今天就開始，<br>讓親子溝通變得更輕鬆</h2>
+  <div class="value-pills reveal reveal-delay-2">
+    <span class="value-pill">✦ 即用對話腳本</span>
+    <span class="value-pill">✦ 讀懂孩子需求</span>
+    <span class="value-pill">✦ 減少家庭爭吵</span>
+    <span class="value-pill">✦ 實證心理學</span>
+  </div>
+  <div class="cta-form reveal reveal-delay-3">
+    <input type="email" placeholder="輸入你的電郵地址">
+    <button onclick="handleSignup()">免費領取 →</button>
+  </div>
+  <p class="cta-privacy reveal reveal-delay-4">🔒 不收費，不垃圾郵件，隨時取消訂閱</p>
+</section>
+
+<!-- ══ SECTION 9: ABOUT ══ -->
+<section id="about">
+  <div class="about-logo-wrap reveal">
+    <img src="PAL_Banner_with_sign.png" alt="心理生活學院">
+  </div>
+  <div class="about-right reveal reveal-delay-1">
+    <h2>關於心理生活學院</h2>
+    <p>生活中，我們難免會遇到情緒的亂流、育兒的疲憊、或是在人際關係中感到力不從心。</p>
+    <p>很多時候，我們缺少的不是解決問題的意志力，而是一套「易上手、能落地」的心理學工具。</p>
+    <p>「心理生活學院」由 Dr. Aled 創立。我們的初衷很簡單：打破治療室的限制，讓原本深奧的心理學理論轉化為日常生活的實踐指南。四大核心範疇包括：</p>
+    <div class="about-pillars">
+      <div class="about-pillar"><span class="dot" style="background:var(--coral)"></span>情緒調節 — 管理情緒的實用技巧</div>
+      <div class="about-pillar"><span class="dot" style="background:var(--yellow)"></span>親職育兒 — 建立健康親子關係</div>
+      <div class="about-pillar"><span class="dot" style="background:var(--sky)"></span>人際效能 — 改善溝通與人際關係</div>
+      <div class="about-pillar"><span class="dot" style="background:var(--green)"></span>個人成長 — 心理健康與自我發展</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>@draled · draled.com</p>
+  <p>All rights reserved © Dr Aled 2026</p>
+  <p>免責聲明：本學院所有課程及內容僅供教育用途，並不構成臨床心理治療或醫療建議。如有需要，請尋求持牌專業人士的協助。</p>
+  <p>Disclaimer: All content is for educational purposes only and does not constitute clinical advice.</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // MailerLite config — REPLACE with your actual API key
+  const ML_API_KEY = 'YOUR_MAILERLITE_API_KEY';
+  const ML_GROUP_ID = '189635091407832542'; // 螢幕時間PDF名單
+
+  async function handleSignup() {
+    // Collect name & email (works for all sign-up boxes on page)
+    const nameInput = document.getElementById('name');
+    const name = nameInput ? nameInput.value.trim() : '';
+
+    // Find the closest email input to whichever button was clicked
+    const emailInputs = Array.from(document.querySelectorAll('input[type="email"]'));
+    let email = '';
+    emailInputs.forEach(i => { if (i.value.trim()) email = i.value.trim(); });
+
+    if (!email || !email.includes('@')) {
+      showToast('請輸入有效的電郵地址 📧', 'error');
+      return;
+    }
+
+    // Show loading state
+    const buttons = document.querySelectorAll('.cta-btn, .mini-signup button, .cta-form button');
+    buttons.forEach(b => { b.disabled = true; b.textContent = '處理中…'; });
+
+    try {
+      // 1. Add/update subscriber
+      const subRes = await fetch('https://connect.mailerlite.com/api/subscribers', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${ML_API_KEY}`
+        },
+        body: JSON.stringify({
+          email: email,
+          fields: { name: name || undefined },
+          groups: [ML_GROUP_ID]
+        })
+      });
+
+      if (!subRes.ok) {
+        const err = await subRes.json();
+        throw new Error(err.message || '登記失敗，請稍後再試。');
+      }
+
+      // 2. Show success
+      showToast('🎉 多謝！請檢查你的電郵以下載免費 PDF！', 'success');
+      emailInputs.forEach(i => i.value = '');
+      if (nameInput) nameInput.value = '';
+
+    } catch (err) {
+      console.error(err);
+      showToast('出現錯誤，請稍後再試。', 'error');
+    } finally {
+      buttons.forEach(b => { b.disabled = false; b.textContent = b.classList.contains('cta-btn') ? '免費下載電子書 →' : '立即獲取 PDF →'; });
+    }
+  }
+
+  // Toast notification
+  function showToast(msg, type) {
+    let toast = document.getElementById('ml-toast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'ml-toast';
+      toast.style.cssText = `
+        position:fixed; bottom:32px; left:50%; transform:translateX(-50%);
+        padding:16px 28px; border-radius:12px; font-family:'DM Sans',sans-serif;
+        font-size:15px; font-weight:500; z-index:9999; box-shadow:0 8px 32px rgba(0,0,0,0.18);
+        transition:opacity 0.4s; max-width:90vw; text-align:center;
+      `;
+      document.body.appendChild(toast);
+    }
+    toast.textContent = msg;
+    toast.style.background = type === 'success' ? '#4E6353' : '#E8725D';
+    toast.style.color = '#fff';
+    toast.style.opacity = '1';
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => { toast.style.opacity = '0'; }, 4000);
+  }
+</script>
+</body>
+</html>
